@@ -16,28 +16,28 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
 
-const ONBOARDING_KEY = "@safe_park_onboarding_v1";
+const ONBOARDING_KEY = "@legal_guardian_onboarding_v1";
 
 const safetyItems = [
   {
-    icon: "map-pin" as const,
-    title: "Start with the map",
-    text: "Safe Park compares nearby Venice parking zones first, then helps you judge the exact block before walking away.",
+    icon: "shield" as const,
+    title: "Stay calm and follow lawful orders",
+    text: "Shield Mode gives informational prompts. It should not be used to resist, escalate, or ignore lawful instructions.",
   },
   {
-    icon: "eye" as const,
-    title: "Visibility beats vibes",
-    text: "Lighting, open businesses, visible sightlines, and foot traffic matter more than whether a street looks quiet.",
+    icon: "mic" as const,
+    title: "Mic is only for Shield Mode",
+    text: "Transcripts and saved stop reports are created when you activate monitoring. You can still test with demo phrases.",
   },
   {
-    icon: "briefcase" as const,
-    title: "Break-in anxiety is real",
-    text: "The app is designed around the moment you leave the car: no visible valuables, clear signs, and a safe return route.",
+    icon: "book-open" as const,
+    title: "Information, not legal advice",
+    text: "Rights and AI analysis are educational. Laws vary by jurisdiction, and a licensed attorney should review specific situations.",
   },
   {
-    icon: "alert-triangle" as const,
-    title: "Move if it feels wrong",
-    text: "Scores support judgment. If a block feels off, choose another block or a paid lot.",
+    icon: "lock" as const,
+    title: "Protect sensitive reports",
+    text: "History stays on this device/browser storage. Add a passcode in History before relying on saved reports.",
   },
 ];
 
@@ -78,10 +78,9 @@ export function OnboardingGate() {
       >
         <View style={styles.hero}>
           <Image source={require("@/assets/images/icon.png")} style={styles.heroIcon} />
-          <Text style={[styles.title, { color: colors.foreground }]}>Safe Park</Text>
-          <Text style={styles.eventTag}>Venice fan-zone edition</Text>
+          <Text style={[styles.title, { color: colors.foreground }]}>Citizen Shield</Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-            Venice-first parking safety checks for unfamiliar blocks, event nights, and the walk-away car-break-in worry.
+            Real-time rights information for stressful encounters. Use it calmly, safely, and with clear expectations.
           </Text>
         </View>
 
@@ -102,8 +101,8 @@ export function OnboardingGate() {
         <View style={[styles.disclaimerBox, { backgroundColor: colors.accent + "10", borderColor: colors.accent + "30" }]}>
           <Feather name="alert-triangle" size={16} color={colors.accent} />
           <Text style={[styles.disclaimerText, { color: colors.foreground }]}>
-            This prototype uses local scoring fixtures. Before real launch, connect live public data and clearly explain confidence,
-            freshness, and data gaps.
+            Do not argue with officers or ignore lawful commands because of this app. If you feel unsafe, prioritize safety,
+            comply calmly, and preserve details for review afterward.
           </Text>
         </View>
 
@@ -112,11 +111,11 @@ export function OnboardingGate() {
           style={[styles.acceptButton, { backgroundColor: colors.primary }]}
         >
           <Feather name="check-circle" size={18} color="#fff" />
-          <Text style={styles.acceptText}>Start Checking</Text>
+          <Text style={styles.acceptText}>I Understand - Continue</Text>
         </Pressable>
 
         <Text style={[styles.footerText, { color: colors.mutedForeground }]}>
-          Scores are directional, not guarantees. Prioritize your own comfort and move the car when unsure.
+          You can review rights, history, and privacy-sensitive settings anytime inside the app.
         </Text>
       </ScrollView>
     </View>
@@ -153,14 +152,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontFamily: "Inter_700Bold",
     letterSpacing: 0,
-  },
-  eventTag: {
-    color: "#FACC15",
-    fontSize: 12,
-    fontFamily: "Inter_800ExtraBold",
-    letterSpacing: 0,
-    marginTop: 6,
-    textTransform: "uppercase",
   },
   subtitle: {
     fontSize: 15,

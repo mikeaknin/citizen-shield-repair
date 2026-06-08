@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Safe Park",
-    "slug": "safe-park",
+    "name": "Citizen Shield",
+    "slug": "citizen-shield",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "safe-park",
+    "scheme": "citizen-shield",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "runtimeVersion": {
@@ -23,17 +23,17 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.safepark.app",
+      "bundleIdentifier": "com.citizenshield.app",
       "buildNumber": "1",
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Safe Park does not require the microphone for parking checks.",
-        "NSSpeechRecognitionUsageDescription": "Safe Park does not require speech recognition for parking checks.",
-        "NSLocationWhenInUseUsageDescription": "Safe Park uses your location to compare nearby parking safety zones and show block-level guidance.",
+        "NSMicrophoneUsageDescription": "Citizen Shield uses your microphone only when Shield Mode is active to create a transcript and saved encounter report.",
+        "NSSpeechRecognitionUsageDescription": "Citizen Shield uses speech recognition while Shield Mode is active to detect phrases and show rights information.",
+        "NSLocationWhenInUseUsageDescription": "Citizen Shield can include your location in emergency messages to contacts when you choose to send them.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.safepark.app",
+      "package": "com.citizenshield.app",
       "versionCode": 1,
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -56,7 +56,7 @@
       [
         "expo-router",
         {
-          "origin": "https://safe-park.vercel.app"
+          "origin": "https://citizen-shield-repair.vercel.app"
         }
       ],
       "expo-font",
@@ -64,20 +64,20 @@
       [
         "expo-av",
         {
-          "microphonePermission": "Safe Park does not require the microphone for parking checks."
+          "microphonePermission": "Citizen Shield uses your microphone only when Shield Mode is active to create a transcript and saved encounter report."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Safe Park uses your location to compare nearby parking safety zones and show block-level guidance."
+          "locationWhenInUsePermission": "Citizen Shield can include your location in emergency messages to contacts when you choose to send them."
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Safe Park does not require the microphone for parking checks.",
-          "speechRecognitionPermission": "Safe Park does not require speech recognition for parking checks."
+          "microphonePermission": "Citizen Shield uses your microphone only when Shield Mode is active to create a transcript and saved encounter report.",
+          "speechRecognitionPermission": "Citizen Shield uses speech recognition while Shield Mode is active to detect phrases and show rights information."
         }
       ],
       [

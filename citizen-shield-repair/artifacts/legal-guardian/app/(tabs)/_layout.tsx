@@ -5,7 +5,7 @@ import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import { SymbolView } from "expo-symbols";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { Image, Platform, StyleSheet, View } from "react-native";
 
 import { useColors } from "@/hooks/useColors";
 
@@ -13,20 +13,20 @@ function NativeTabLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
-        <Icon sf={{ default: "car", selected: "car.fill" }} />
-        <Label>Risk</Label>
+        <Icon sf={{ default: "shield", selected: "shield.fill" }} />
+        <Label>Monitor</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="rights">
-        <Icon sf={{ default: "map", selected: "map.fill" }} />
-        <Label>Areas</Label>
+        <Icon sf={{ default: "book", selected: "book.fill" }} />
+        <Label>Rights</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="contacts">
-        <Icon sf={{ default: "checklist", selected: "checklist" }} />
-        <Label>Check</Label>
+        <Icon sf={{ default: "person.2", selected: "person.2.fill" }} />
+        <Label>Contacts</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="history">
-        <Icon sf={{ default: "bookmark", selected: "bookmark.fill" }} />
-        <Label>Saved</Label>
+        <Icon sf={{ default: "clock", selected: "clock.fill" }} />
+        <Label>History</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
@@ -62,47 +62,77 @@ function ClassicTabLayout() {
         },
         tabBarBackground: () =>
           isIOS ? (
-            <BlurView intensity={100} tint="dark" style={StyleSheet.absoluteFill} />
+            <BlurView
+              intensity={100}
+              tint="dark"
+              style={StyleSheet.absoluteFill}
+            />
           ) : isWeb ? (
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.background }]} />
+            <View
+              style={[
+                StyleSheet.absoluteFill,
+                { backgroundColor: colors.background },
+              ]}
+            />
           ) : null,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Risk",
-          tabBarIcon: ({ color }) =>
-            isIOS ? <SymbolView name="car.fill" tintColor={color} size={24} /> : <Feather name="map-pin" size={22} color={color} />,
+          title: "Monitor",
+          tabBarIcon: ({ focused }) => (
+            <Image source={require("@/assets/images/icon.png")} style={[styles.monitorTabIcon, { opacity: focused ? 1 : 0.62 }]} />
+          ),
         }}
       />
       <Tabs.Screen
         name="rights"
         options={{
-          title: "Areas",
+          title: "Rights",
           tabBarIcon: ({ color }) =>
-            isIOS ? <SymbolView name="map.fill" tintColor={color} size={24} /> : <Feather name="map" size={22} color={color} />,
+            isIOS ? (
+              <SymbolView name="book.fill" tintColor={color} size={24} />
+            ) : (
+              <Feather name="book-open" size={22} color={color} />
+            ),
         }}
       />
       <Tabs.Screen
         name="contacts"
         options={{
-          title: "Check",
+          title: "Contacts",
           tabBarIcon: ({ color }) =>
-            isIOS ? <SymbolView name="checklist" tintColor={color} size={24} /> : <Feather name="check-square" size={22} color={color} />,
+            isIOS ? (
+              <SymbolView name="person.2.fill" tintColor={color} size={24} />
+            ) : (
+              <Feather name="users" size={22} color={color} />
+            ),
         }}
       />
       <Tabs.Screen
         name="history"
         options={{
-          title: "Saved",
+          title: "History",
           tabBarIcon: ({ color }) =>
-            isIOS ? <SymbolView name="bookmark.fill" tintColor={color} size={24} /> : <Feather name="bookmark" size={22} color={color} />,
+            isIOS ? (
+              <SymbolView name="clock.fill" tintColor={color} size={24} />
+            ) : (
+              <Feather name="clock" size={22} color={color} />
+            ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  monitorTabIcon: {
+    width: 22,
+    height: 22,
+    borderRadius: 7,
+  },
+});
 
 export default function TabLayout() {
   if (isLiquidGlassAvailable()) {
