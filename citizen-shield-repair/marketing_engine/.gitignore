@@ -1,0 +1,5 @@
+.env
+*.mp3
+*.mp4
+daily_script.txt
+__pycache__/

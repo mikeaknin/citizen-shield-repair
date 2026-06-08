@@ -1,0 +1,15 @@
+{
+  "buildCommand": "corepack pnpm --filter @workspace/legal-guardian exec expo export --platform web --output-dir ../../dist",
+  "installCommand": "corepack pnpm install",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
